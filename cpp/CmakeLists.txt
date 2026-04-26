@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(faceid_native)
+
+set(OpenCV_DIR "C:/Users/santi/OneDrive/Escritorio/HOMEWORK/procesamiento de imagenes/FaceIDApp/sdk/native/jni")
+find_package(OpenCV REQUIRED core imgproc objdetect)
+
+add_library(faceid_native SHARED
+    face_recognizer.cpp
+    preprocessor.cpp
+    augmentation.cpp
+    jni_bridge.cpp
+)
+
+target_include_directories(faceid_native PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${OpenCV_INCLUDE_DIRS})
+
+find_library(log-lib log)
+target_link_libraries(faceid_native ${OpenCV_LIBS} ${log-lib} android)
